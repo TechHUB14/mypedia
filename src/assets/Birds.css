@@ -162,3 +162,29 @@
   justify-content: space-between;
   margin-top: 0.5rem;
 }
+
+@media (max-width: 768px) {
+  .birds-page {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 0.5rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+
+  .sighting-form {
+    width: 90%;
+    margin: 1rem auto;
+  }
+}
