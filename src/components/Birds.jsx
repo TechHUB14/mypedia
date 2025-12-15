@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { FaSearch, FaFilter } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 import { db, auth } from "../firebase";
 import { collection, getDocs, addDoc, serverTimestamp } from "firebase/firestore";
 import "../assets/Birds.css";
 
 export const Birds = () => {
+  const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [filterOpen, setFilterOpen] = useState(false);
   const [filters, setFilters] = useState({ country: "", state: "", district: "" });
@@ -59,6 +61,7 @@ export const Birds = () => {
 
   return (
     <div className="birds-page">
+      
       <aside className="sidebar">
         <div className="search-bar">
           <FaSearch />
@@ -82,6 +85,7 @@ export const Birds = () => {
         <div className="top-bar">
           <h2>Bird Sightings</h2>
           <button className="btn primary" onClick={() => setShowForm(true)}>Add New Sighting</button>
+          <button className="btn primary" onClick={() => navigate(-1)}>← Back</button>
         </div>
 
         {showForm && (

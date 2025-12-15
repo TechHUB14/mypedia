@@ -163,6 +163,7 @@
   margin-top: 0.5rem;
 }
 
+
 @media (max-width: 768px) {
   .birds-page {
     flex-direction: column;
