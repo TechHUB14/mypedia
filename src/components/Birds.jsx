@@ -5,12 +5,17 @@ import { useNavigate } from "react-router-dom";
 import { db, auth } from "../firebase";
 import { collection, getDocs, addDoc, serverTimestamp } from "firebase/firestore";
 import "../assets/Birds.css";
-
+import {locationData} from "../components/locations";
 export const Birds = () => {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
   const [filterOpen, setFilterOpen] = useState(false);
-  const [filters, setFilters] = useState({ country: "", state: "", district: "" });
+  const [filters, setFilters] = useState({
+  country: "",
+  state: "",
+  district: ""
+});
+
   const [birds, setBirds] = useState([]);
   const [showForm, setShowForm] = useState(false);
   const [formData, setFormData] = useState({ name: "", country: "", state: "", district: "", image: "", wiki: "" });
@@ -73,12 +78,61 @@ export const Birds = () => {
           <FaFilter onClick={() => setFilterOpen(!filterOpen)} style={{ cursor: 'pointer' }} />
         </div>
         {filterOpen && (
-          <div className="filters">
-            <input placeholder="Country" value={filters.country} onChange={(e) => setFilters({ ...filters, country: e.target.value })} />
-            <input placeholder="State" value={filters.state} onChange={(e) => setFilters({ ...filters, state: e.target.value })} />
-            <input placeholder="District" value={filters.district} onChange={(e) => setFilters({ ...filters, district: e.target.value })} />
-          </div>
-        )}
+  <div className="filters">
+
+    {/* Country */}
+    <select
+      value={filters.country}
+      onChange={(e) =>
+        setFilters({ country: e.target.value, state: "", district: "" })
+      }
+    >
+      <option value="">Select Country</option>
+      {Object.keys(locationData).map((country) => (
+        <option key={country} value={country}>
+          {country}
+        </option>
+      ))}
+    </select>
+
+    {/* State */}
+    <select
+      value={filters.state}
+      disabled={!filters.country}
+      onChange={(e) =>
+        setFilters({ ...filters, state: e.target.value, district: "" })
+      }
+    >
+      <option value="">Select State</option>
+      {filters.country &&
+        Object.keys(locationData[filters.country]).map((state) => (
+          <option key={state} value={state}>
+            {state}
+          </option>
+        ))}
+    </select>
+
+    {/* District */}
+    <select
+      value={filters.district}
+      disabled={!filters.state}
+      onChange={(e) =>
+        setFilters({ ...filters, district: e.target.value })
+      }
+    >
+      <option value="">Select District</option>
+      {filters.country &&
+        filters.state &&
+        locationData[filters.country][filters.state].map((district) => (
+          <option key={district} value={district}>
+            {district}
+          </option>
+        ))}
+    </select>
+
+  </div>
+)}
+
       </aside>
 
       <main className="birds-main">
